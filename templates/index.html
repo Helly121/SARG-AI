@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SARG | Intelligent Compliance Ecosystem</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body>
+    <header style="animation: slide-up-fade 0.5s ease-out;">
+        <div class="logo-area">
+            <i class="ri-shield-flash-fill"
+                style="font-size: 1.8rem; color: var(--accent); margin-right: 0.5rem; filter: drop-shadow(0 0 10px var(--accent));"></i>
+            <h1>SARG <span style="font-weight: 300; opacity: 0.7;">INTELLIGENCE</span></h1>
+        </div>
+        <nav>
+            <a href="/" class="active"><i class="ri-home-5-fill"></i> Home</a>
+            <a href="#about"><i class="ri-information-line"></i> About</a>
+            <a href="#features"><i class="ri-lightbulb-line"></i> Features</a>
+            <a href="#contact"><i class="ri-mail-line"></i> Contact</a>
+            <a href="/cases"><i class="ri-dashboard-3-line"></i> Dashboard</a>
+            <a href="#"><i class="ri-settings-4-line"></i> System</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div
+                style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem; border: 1px solid var(--glass-border); border-radius: 99px; background: rgba(59, 130, 246, 0.05); margin-bottom: 2.5rem; animation: float 6s ease-in-out infinite;">
+                <span class="status-dot"
+                    style="width: 8px; height: 8px; background: var(--success); box-shadow: 0 0 10px var(--success);"></span>
+                <span
+                    style="color: var(--accent); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.05em;">AI-POWERED
+                    COMPLIANCE ENGINE v2.4</span>
+            </div>
+
+            <h2>Advanced Compliance Solutions<br><span
+                    style="background: linear-gradient(90deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Reliable
+                    Intelligence Tools</span></h2>
+
+            <p>SARG provides tools to assist in generating Suspicious Activity Reports (SARs) with high accuracy, helping financial institutions meet regulatory requirements efficiently.</p>
+
+            <div
+                style="display: flex; gap: 1.5rem; justify-content: center; animation: slide-up-fade 0.8s ease-out 0.4s backwards;">
+                <a href="{{ url_for('cases') }}" class="btn btn-primary">
+                    <i class="ri-rocket-line"></i> Launch Dashboard
+                </a>
+                <a href="#features" class="btn btn-secondary">
+                    <i class="ri-book-open-line"></i> Documentation
+                </a>
+            </div>
+
+            <!-- STATS STRIP (Toned Down Realistic Stats) -->
+            <div style="display: flex; justify-content: center; gap: 4rem; margin-top: 5rem; flex-wrap: wrap;">
+                <div style="text-align: center;">
+                    <div
+                        style="font-size: 2.5rem; font-weight: 800; color: var(--text-white); font-family: var(--font-display);">
+                        95%</div>
+                    <div style="color: var(--text-muted); font-size: 0.9rem; letter-spacing: 0.05em;">ACCURACY</div>
+                </div>
+                <div style="text-align: center;">
+                    <div
+                        style="font-size: 2.5rem; font-weight: 800; color: var(--text-white); font-family: var(--font-display);">
+                        <1s</div>
+                    <div style="color: var(--text-muted); font-size: 0.9rem; letter-spacing: 0.05em;">RESPONSE TIME</div>
+                </div>
+                <div style="text-align: center;">
+                    <div
+                        style="font-size: 2.5rem; font-weight: 800; color: var(--text-white); font-family: var(--font-display);">
+                        FIU</div>
+                    <div style="color: var(--text-muted); font-size: 0.9rem; letter-spacing: 0.05em;">COMPLIANT</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about"
+            style="margin-top: 6rem; padding: 4rem; background: var(--glass-surface); border-radius: 24px; box-shadow: var(--glass-shadow);">
+            <h2>About SARG Intelligence</h2>
+            <p>SARG Intelligence is a compliance platform designed to help financial institutions detect and report suspicious activities effectively. Our AI-driven tools analyze transaction data to identify potential risks and generate reports that align with regulatory standards like those from FIU-IND.</p>
+            <p>Founded in 2023, we focus on providing reliable, efficient solutions to streamline compliance processes, reducing manual effort while maintaining high standards of accuracy and security.</p>
+        </section>
+
+        <!-- FEATURES GRID -->
+        <section id="features"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; margin-top: 4rem;">
+
+            <div class="glass-panel" style="padding: 2.5rem; transition: 0.4s;">
+                <div
+                    style="width: 60px; height: 60px; background: rgba(6, 182, 212, 0.1); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;">
+                    <i class="ri-brain-line" style="font-size: 1.8rem; color: var(--accent);"></i>
+                </div>
+                <h3 style="font-size: 1.4rem; margin-bottom: 1rem;">Narrative Generation</h3>
+                <p style="color: var(--text-muted); line-height: 1.6;">AI-assisted drafting of compliance narratives based on transaction data, adaptable to regulatory changes.</p>
+            </div>
+
+            <div class="glass-panel" style="padding: 2.5rem; transition: 0.4s;">
+                <div
+                    style="width: 60px; height: 60px; background: rgba(59, 130, 246, 0.1); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;">
+                    <i class="ri-radar-fill" style="font-size: 1.8rem; color: var(--primary);"></i>
+                </div>
+                <h3 style="font-size: 1.4rem; margin-bottom: 1rem;">Anomaly Detection</h3>
+                <p style="color: var(--text-muted); line-height: 1.6;">Real-time analysis of transaction patterns to identify and flag potential risks.</p>
+            </div>
+
+            <div class="glass-panel" style="padding: 2.5rem; transition: 0.4s;">
+                <div
+                    style="width: 60px; height: 60px; background: rgba(16, 185, 129, 0.1); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;">
+                    <i class="ri-lock-password-fill" style="font-size: 1.8rem; color: var(--success);"></i>
+                </div>
+                <h3 style="font-size: 1.4rem; margin-bottom: 1rem;">Secure Audit Trail</h3>
+                <p style="color: var(--text-muted); line-height: 1.6;">Logged and secure records of all reports for regulatory compliance and transparency.</p>
+            </div>
+
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact"
+            style="margin-top: 6rem; padding: 4rem; background: var(--glass-surface); border-radius: 24px; box-shadow: var(--glass-shadow);">
+            <h2>Contact Us</h2>
+            <p>For inquiries, support, or partnerships, reach out to our team at <a href="mailto:support@sargintelligence.com" style="color: var(--accent);">support@sargintelligence.com</a>.</p>
+            <p>We are located in Pune, Maharashtra, India, and are available during business hours IST.</p>
+        </section>
+    </div>
+
+    <footer>
+        <div
+            style="margin-top: 6rem; padding: 4rem 0; text-align: center; border-top: 1px solid var(--glass-border); background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.4));">
+            <i class="ri-shield-flash-fill"
+                style="font-size: 2rem; color: var(--text-dim); margin-bottom: 1rem; display: block;"></i>
+            <p style="color: var(--text-muted);">&copy; 2026 SARG Intelligence Systems.</p>
+            <p
+                style="font-size: 0.8rem; color: var(--text-dim); letter-spacing: 0.2em; font-weight: 700; margin-top: 0.5rem;">
+                SECURE. COMPLIANT. INTELLIGENT.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

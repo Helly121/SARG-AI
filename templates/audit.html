@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SARG | Audit Trail</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        .audit-table th {
+            padding: 1.2rem 2rem;
+            text-align: left;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .audit-table td {
+            padding: 1.2rem 2rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .action-tag {
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+        }
+
+        .tag-generated {
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--accent);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .tag-committed {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo-area">
+            <i class="ri-history-line animate-pulse" style="font-size: 1.8rem; color: var(--accent);"></i>
+            <h1>SARG <span style="font-weight: 300; opacity: 0.7;">AUDIT TRAIL</span></h1>
+        </div>
+        <nav>
+            <a href="/cases"><i class="ri-dashboard-fill"></i> Dashboard</a>
+            <a href="/audit" class="active"><i class="ri-history-line"></i> Audit Trail</a>
+        </nav>
+    </header>
+
+    <div class="container" style="max-width: 1400px;">
+        <div style="text-align: center; margin-bottom: 3rem; animation: slide-up-fade 0.6s ease-out;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 0.5rem;">System Audit Trail</h2>
+            <p style="color: var(--text-muted); font-size: 1.1rem;">Immutable record of all forensic actions and
+                commitments.</p>
+        </div>
+
+        <div class="glass-panel" style="padding: 0; overflow: hidden; animation: slide-up-fade 0.8s ease-out;">
+            <table class="audit-table" style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background: rgba(255,255,255,0.02);">
+                        <th>Timestamp</th>
+                        <th>Action</th>
+                        <th>Case ID</th>
+                        <th>Subject</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in logs %}
+                    <tr style="transition: background 0.2s;">
+                        <td>
+                            <div style="color: var(--text-white); font-size: 0.9rem;">{{ log.timestamp }}</div>
+                        </td>
+                        <td>
+                            {% if log.action == 'SAR_GENERATED' %}
+                            <span class="action-tag tag-generated">SAR_GENERATED</span>
+                            {% elif log.action == 'SAR_COMMITTED' %}
+                            <span class="action-tag tag-committed">SAR_COMMITTED</span>
+                            {% else %}
+                            <span class="action-tag" style="background: rgba(255,255,255,0.1); color: #fff;">{{
+                                log.action }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <span class="font-mono" style="color: var(--accent);">#{{ "%04d" | format(log.case_id | int)
+                                }}</span>
+                        </td>
+                        <td>
+                            <div style="font-weight: 600; color: var(--text-white);">{{ log.customer_name }}</div>
+                        </td>
+                        <td style="color: var(--text-muted); font-size: 0.85rem;">
+                            {{ log.details }}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 4rem; color: var(--text-dim);">
+                            No audit records found in the current session.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+
+</html>

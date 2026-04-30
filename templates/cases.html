@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SARG | Case Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <div class="logo-area">
+            <i class="ri-shield-check-fill animate-float" style="font-size: 1.8rem; color: var(--accent);"></i>
+            <h1>SARG <span style="font-weight: 300; opacity: 0.7;">INTELLIGENCE</span></h1>
+        </div>
+        <nav>
+            <a href="/"><i class="ri-home-5-line"></i> Home</a>
+            <a href="/cases" class="active"><i class="ri-dashboard-fill"></i> Dashboard</a>
+        </nav>
+    </header>
+
+    <div class="container" style="max-width: 1400px;">
+
+        <!-- DASHBOARD HEADER -->
+        <div style="text-align: center; margin-bottom: 3rem; animation: slide-up-fade 0.6s ease-out;">
+            <div
+                style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 1rem; border: 1px solid var(--glass-border); border-radius: 99px; background: rgba(59, 130, 246, 0.1); margin-bottom: 1rem;">
+                <span class="status-dot" style="width: 6px; height: 6px; background: var(--accent);"></span>
+                <span
+                    style="color: var(--accent); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">Live
+                    Feed</span>
+            </div>
+            <h2 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Case Management Console</h2>
+            <p style="color: var(--text-muted); font-size: 1.1rem;">Monitor anomalies and generate forensic reports.</p>
+        </div>
+
+        <!-- STATS ROW -->
+        <div
+            style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 3rem; animation: slide-up-fade 0.7s ease-out;">
+            <div class="glass-panel" style="padding: 1.5rem; display: flex; align-items: center; gap: 1.5rem;">
+                <div
+                    style="width: 50px; height: 50px; background: rgba(59, 130, 246, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                    <i class="ri-folder-shield-line" style="font-size: 1.5rem; color: var(--primary);"></i>
+                </div>
+                <div>
+                    <div
+                        style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;">
+                        Total Cases</div>
+                    <div
+                        style="font-size: 1.8rem; font-weight: 700; color: var(--text-white); font-family: var(--font-display);">
+                        {{ total_cases }}</div>
+                </div>
+            </div>
+
+            <div class="glass-panel" style="padding: 1.5rem; display: flex; align-items: center; gap: 1.5rem;">
+                <div
+                    style="width: 50px; height: 50px; background: rgba(239, 68, 68, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                    <i class="ri-alarm-warning-line" style="font-size: 1.5rem; color: var(--danger);"></i>
+                </div>
+                <div>
+                    <div
+                        style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;">
+                        Suspicious</div>
+                    <div
+                        style="font-size: 1.8rem; font-weight: 700; color: var(--danger); font-family: var(--font-display);">
+                        {{ suspicious_count }}</div>
+                </div>
+            </div>
+
+            <div class="glass-panel" style="padding: 1.5rem; display: flex; align-items: center; gap: 1.5rem;">
+                <div
+                    style="width: 50px; height: 50px; background: rgba(16, 185, 129, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                    <i class="ri-check-double-line" style="font-size: 1.5rem; color: var(--success);"></i>
+                </div>
+                <div>
+                    <div
+                        style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;">
+                        Cleared</div>
+                    <div
+                        style="font-size: 1.8rem; font-weight: 700; color: var(--success); font-family: var(--font-display);">
+                        {{ total_cases - suspicious_count }}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN TABLE PANEL -->
+        <div class="glass-panel" style="padding: 0; overflow: hidden; animation: slide-up-fade 0.8s ease-out;">
+            <div class="table-header"
+                style="padding: 1.5rem 2rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.2);">
+                <div>
+                    <div style="font-size: 1.1rem; font-weight: 700; color: var(--text-white);">Transactions Log</div>
+                    <div style="font-size: 0.85rem; color: var(--text-muted);">Real-time monitoring stream</div>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="/audit" class="btn btn-secondary"
+                        style="padding: 0.5rem 1rem; font-size: 0.85rem; border-color: var(--accent); color: var(--accent);">
+                        <i class="ri-history-line"></i> Audit Trail
+                    </a>
+                    <a href="/cases" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">
+                        <i class="ri-list-check"></i> All Cases
+                    </a>
+                    <a href="/cases?suspicious_only=1" class="btn"
+                        style="padding: 0.5rem 1rem; font-size: 0.85rem; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5;">
+                        <i class="ri-filter-3-line"></i> Suspicious Only
+                    </a>
+                </div>
+            </div>
+
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background: rgba(255,255,255,0.02);">
+                        <th
+                            style="padding: 1.2rem 2rem; text-align: left; color: var(--text-muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em;">
+                            Case ID</th>
+                        <th
+                            style="padding: 1.2rem 2rem; text-align: left; color: var(--text-muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em;">
+                            Customer</th>
+                        <th
+                            style="padding: 1.2rem 2rem; text-align: left; color: var(--text-muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em;">
+                            Transaction</th>
+                        <th
+                            style="padding: 1.2rem 2rem; text-align: center; color: var(--text-muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em;">
+                            Status</th>
+                        <th
+                            style="padding: 1.2rem 2rem; text-align: center; color: var(--text-muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em;">
+                            Risk Profile</th>
+                        <th
+                            style="padding: 1.2rem 2rem; text-align: right; color: var(--text-muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em;">
+                            Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for case in cases %}
+                    <tr style="border-bottom: 1px solid var(--glass-border); transition: background 0.2s;">
+                        <td style="padding: 1.2rem 2rem;">
+                            <span class="font-mono"
+                                style="color: var(--text-dim); background: rgba(255,255,255,0.05); padding: 2px 6px; border-radius: 4px;">#{{
+                                "%04d" | format(case.case_id) }}</span>
+                        </td>
+                        <td style="padding: 1.2rem 2rem;">
+                            <div style="font-weight: 600; color: var(--text-white); font-size: 0.95rem;">{{
+                                case.customer_name }}</div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">{{
+                                case.occupation }}</div>
+                        </td>
+                        <td style="padding: 1.2rem 2rem;">
+                            <div style="font-weight: 600; color: var(--text-white);">₹{{
+                                "{:,.2f}".format(case.transaction_amount) }}</div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">{{
+                                case.transaction_type }}</div>
+                        </td>
+                        <td style="padding: 1.2rem 2rem; text-align: center;">
+                            {% if case.alert_flag == 1 %}
+                            <span class="badge badge-danger"
+                                style="display: inline-flex; align-items: center; gap: 4px;">
+                                <i class="ri-alarm-warning-fill"></i> {{ case.alert_type }}
+                            </span>
+                            {% else %}
+                            <span class="badge badge-success" style="opacity: 0.8;">
+                                <i class="ri-checkbox-circle-line"></i> Clean
+                            </span>
+                            {% endif %}
+                        </td>
+                        <td style="padding: 1.2rem 2rem; text-align: center;">
+                            {% if case.risk_rating == 'High' %}
+                            <span
+                                style="display: inline-block; width: 8px; height: 8px; background: var(--danger); border-radius: 50%; margin-right: 6px;"></span>
+                            <span style="color: var(--danger); font-weight: 600;">High</span>
+                            {% elif case.risk_rating == 'Medium' %}
+                            <span
+                                style="display: inline-block; width: 8px; height: 8px; background: var(--warning); border-radius: 50%; margin-right: 6px;"></span>
+                            <span style="color: var(--warning); font-weight: 600;">Medium</span>
+                            {% else %}
+                            <span
+                                style="display: inline-block; width: 8px; height: 8px; background: var(--success); border-radius: 50%; margin-right: 6px;"></span>
+                            <span style="color: var(--success); font-weight: 600;">Low</span>
+                            {% endif %}
+                        </td>
+                        <td style="padding: 1.2rem 2rem; text-align: right;">
+                            <a href="/generate_sar/{{ case.case_id }}" class="btn btn-secondary"
+                                style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">
+                                Generate SAR <i class="ri-arrow-right-s-line" style="margin-left: 4px;"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+
+</html>

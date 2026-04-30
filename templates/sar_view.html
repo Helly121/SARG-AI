@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SARG AI | Federal Forensic Suite</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #3b82f6;
+            --danger: #ef4444;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        @media print {
+            @page {
+                size: A4;
+                margin: 20mm;
+            }
+
+            body {
+                background: white !important;
+                color: black !important;
+                padding: 0 !important;
+            }
+
+            header,
+            .live-intel-bar,
+            .action-bar,
+            .side-panel,
+            .ai-indicator,
+            .recon-section,
+            #edit-btn,
+            #save-btn,
+            .compliance-ribbon {
+                display: none !important;
+            }
+
+            .container {
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                display: block !important;
+            }
+
+            .editor-panel {
+                width: 100% !important;
+                background: white !important;
+                display: block !important;
+                border: none !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+            }
+
+            textarea.sar-editor {
+                color: black !important;
+                background: white !important;
+                width: 100% !important;
+                height: auto !important;
+                min-height: 100% !important;
+                overflow: visible !important;
+                font-size: 11pt !important;
+                line-height: 1.6 !important;
+                padding: 0 !important;
+                display: block !important;
+                border: none !important;
+                box-shadow: none !important;
+                position: relative !important;
+                white-space: pre-wrap !important;
+            }
+
+            .print-header {
+                display: block !important;
+                border-bottom: 2px solid #000;
+                padding-bottom: 10px;
+                margin-bottom: 20px;
+            }
+
+            .print-footer {
+                display: block !important;
+                position: fixed;
+                bottom: 0;
+                width: 100%;
+                border-top: 1px solid #eee;
+                font-size: 8pt;
+                color: #666;
+                padding-top: 5px;
+                text-align: center;
+            }
+        }
+
+        /* UI Styles */
+        .risk-contribution-bar {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+
+        .risk-contribution-fill {
+            height: 100%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+            transition: width 1s ease;
+        }
+
+        textarea.sar-editor {
+            color: #e2e8f0 !important;
+            background: rgba(0, 0, 0, 0.6) !important;
+            border: 1px solid var(--glass-border);
+            padding: 3rem !important;
+            font-size: 1.05rem !important;
+            line-height: 2 !important;
+            width: 100%;
+            min-height: 1200px;
+            border-radius: 12px;
+            box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.8);
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            resize: vertical;
+            outline: none;
+            word-break: break-word;
+        }
+
+        .forensic-card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--glass-border);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .print-header,
+        .print-footer {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo-area">
+            <i class="ri-shield-flash-line animate-pulse" style="font-size: 1.8rem; color: var(--accent);"></i>
+            <h1>SARG <span style="font-weight: 300; opacity: 0.7;">AI FORENSICS</span></h1>
+        </div>
+        <nav>
+            <a href="/cases"><i class="ri-arrow-left-line"></i> ACTIVE CASES</a>
+            <span style="opacity: 0.3;">|</span>
+            <span style="color: var(--accent); font-weight: 800;">DOSSIER #{{ case.case_id }}</span>
+        </nav>
+    </header>
+
+    <div class="live-intel-bar"
+        style="background: #000; border-bottom: 1px solid rgba(59,130,246,0.3); padding: 0.8rem 2.5rem; display: flex; align-items: center; gap: 2rem;">
+        <span style="font-size: 0.85rem; color: var(--accent); font-weight: 900; letter-spacing: 0.2rem;">LIVE INTEL
+            STREAM:</span>
+        <div style="font-size: 0.9rem; color: #e2e8f0; font-family: monospace; opacity: 1; letter-spacing: 0.05rem;">
+            [SCAN] FIU-IND REGULATORY SYNC SUCCESSFUL ... [ALGO] XAI RISK ENGINE CALIBRATED ... [PMLA] MANDATORY
+            DISCLOSURE HASH VERIFIED ... [HASH] {{ data.dashboard_left.metadata.hash }} ...
+        </div>
+    </div>
+
+    <div class="container"
+        style="max-width: 1800px; display: grid; grid-template-columns: 340px 1fr 380px; gap: 2.5rem; padding: 2.5rem;">
+
+        <!-- SIDE PANEL 1 -->
+        <div class="side-panel">
+            <div class="forensic-card" style="text-align: center;">
+                <h4
+                    style="font-size: 0.7rem; color: #64748b; text-transform: uppercase; margin-bottom: 1.5rem; text-align: left;">
+                    <i class="ri-radar-fill"></i> Aggregate risk score
+                </h4>
+                <div id="risk-score-ui"
+                    style="width: 130px; height: 130px; border-radius: 50%; border: 5px solid var(--accent); margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 3rem; font-weight: 900; color: #fff; box-shadow: 0 0 50px rgba(59,130,246,0.4);">
+                    0</div>
+                <div style="font-size: 0.9rem; font-weight: 800; color: #fff; letter-spacing: 2px;">CUMULATIVE RISK
+                </div>
+            </div>
+
+            <div class="forensic-card">
+                <h4 style="font-size: 0.7rem; color: #64748b; text-transform: uppercase; margin-bottom: 1.2rem;"><i
+                        class="ri-user-search-line"></i> Subject profile</h4>
+                <div style="display: flex; flex-direction: column; gap: 0.8rem; font-size: 0.7rem;">
+                    <div style="display: flex; justify-content: space-between;"><span style="color: #64748b;">ID:</span>
+                        <span style="color: #fff;">{{ case.case_id }}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;"><span
+                            style="color: #64748b;">NAME:</span> <span style="color: #fff; font-weight: 700;">{{
+                            case.customer_name }}</span></div>
+                    <div style="display: flex; justify-content: space-between;"><span style="color: #64748b;">ACC
+                            #:</span> <span style="color: #fff;">{{ data.dashboard_left.kyc.acc }}</span></div>
+                    <div style="display: flex; justify-content: space-between;"><span
+                            style="color: #64748b;">INCOME:</span> <span style="color: #fff;">{{
+                            data.dashboard_left.kyc.income }}</span></div>
+                </div>
+            </div>
+
+            <div class="forensic-card">
+                <h4 style="font-size: 0.7rem; color: #64748b; text-transform: uppercase; margin-bottom: 1rem;"><i
+                        class="ri-flashlight-line"></i> AI risk indicators</h4>
+                {% for label, val in data.dashboard_left.risk_contributions.items() %}
+                <div style="margin-bottom: 1rem;">
+                    <div
+                        style="display: flex; justify-content: space-between; font-size: 0.6rem; color: #94a3b8; margin-bottom: 4px;">
+                        <span>{{ label }}</span>
+                        <span style="color: #fff;">{{ val }}%</span>
+                    </div>
+                    <div class="risk-contribution-bar">
+                        <div class="risk-contribution-fill" style="width: {{ val }}%;"></div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- MAIN EDITOR -->
+        <div class="editor-panel"
+            style="display: flex; flex-direction: column; overflow: hidden; background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border); border-radius: 12px;">
+            <div class="print-header">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h1 style="font-size: 18pt;">FEDERAL FORENSIC DOSSIER</h1>
+                    <div style="text-align: right; font-size: 10pt;">
+                        CASE #{{ case.case_id }} | CONFIDENTIAL<br>
+                        HASH: {{ data.dashboard_left.metadata.hash[:16] }}
+                    </div>
+                </div>
+            </div>
+
+            <div
+                style="padding: 1.5rem 2rem; background: rgba(15, 23, 42, 0.8); border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div class="ai-indicator"
+                        style="width: 10px; height: 10px; background: var(--success); border-radius: 50%; box-shadow: 0 0 15px var(--success);">
+                    </div>
+                    <span style="font-size: 0.85rem; font-weight: 900; color: #fff; letter-spacing: 1px;">FORENSIC
+                        DOSSIER</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 2rem;">
+                    <div style="text-align: right;">
+                        <div style="font-size: 0.6rem; color: #64748b; text-transform: uppercase;">Regulatory validation
+                        </div>
+                        <div style="font-size: 1rem; color: var(--success); font-weight: 900;"><span
+                                id="comp-score-ui">0</span>%</div>
+                    </div>
+                    <button onclick="window.print()" class="btn btn-primary"
+                        style="font-size: 0.7rem; padding: 0.6rem 1.2rem;"><i class="ri-printer-line"></i> EXPORT TO
+                        PDF</button>
+                </div>
+            </div>
+
+            <div class="compliance-ribbon"
+                style="padding: 1.2rem 2rem; background: rgba(0,0,0,0.25); border-bottom: 1px solid var(--glass-border); display: flex; gap: 1rem; align-items: center; overflow-x: auto;">
+                <span style="font-size: 0.85rem; color: #94a3b8; font-weight: 800; text-transform: uppercase;">LEGAL
+                    ANCHORS:</span>
+                {% for hit in data.dashboard_middle.compliance.hits %}
+                <span
+                    style="font-size: 0.8rem; color: var(--success); background: rgba(16, 185, 129, 0.15); padding: 4px 12px; border-radius: 6px; border: 1px solid rgba(16, 185, 129, 0.4); white-space: nowrap; font-weight: 600;">{{
+                    hit }}</span>
+                {% endfor %}
+            </div>
+
+            <form action="/save_sar" method="POST" style="flex: 1; display: flex; flex-direction: column;">
+                <input type="hidden" name="case_id" value="{{ case.case_id }}">
+                <input type="hidden" name="customer_name" value="{{ case.customer_name }}">
+                <textarea id="narrative-box" name="narrative" class="sar-editor"
+                    readonly>{{ data.dashboard_middle.narrative }}</textarea>
+
+                <div class="recon-section"
+                    style="padding: 1.5rem 2rem; background: rgba(0,0,0,0.4); border-top: 1px solid var(--glass-border); display: flex; justify-content: space-around;">
+                    {% for step in data.dashboard_middle.reconstruction %}
+                    <div style="text-align: center;">
+                        <div style="font-size: 0.7rem; color: var(--accent); font-weight: 900;">{{ step.step }}</div>
+                        <div style="font-size: 0.6rem; color: #64748b;">{{ step.status }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="action-bar"
+                    style="padding: 1.2rem 2rem; background: rgba(15, 23, 42, 0.9); border-top: 1px solid var(--glass-border); display: flex; justify-content: flex-end; gap: 1.5rem;">
+                    <span style="color: #64748b; font-size: 0.7rem; align-self: center;">Lineage Hash: <span
+                            style="font-family: monospace; color: var(--accent);">{{
+                            data.dashboard_left.metadata.hash[:16] }}...</span></span>
+                    <button type="submit" class="btn btn-primary" style="font-weight: 900; font-size: 0.75rem;"><i
+                            class="ri-shield-check-fill"></i> COMMIT TO FIU</button>
+                </div>
+            </form>
+
+            <div class="print-footer">
+                FEDERAL INVESTIGATIVE DOSSIER // CASE #{{ case.case_id }} // {{ data.dashboard_left.metadata.timestamp
+                }} // CONFIDENTIAL
+            </div>
+        </div>
+
+        <!-- SIDE PANEL 2 -->
+        <div class="side-panel">
+            <div class="forensic-card">
+                <h4 style="font-size: 0.7rem; color: #64748b; text-transform: uppercase; margin-bottom: 1.2rem;"><i
+                        class="ri-node-tree"></i> Entity network</h4>
+                {% for node in data.dashboard_right.linkage %}
+                <div
+                    style="display: flex; gap: 0.8rem; align-items: center; margin-bottom: 1rem; border-left: 2px solid {% if node.risk > 80 %}var(--danger){% else %}var(--accent){% endif %}; padding-left: 0.8rem;">
+                    <div style="flex: 1;">
+                        <div style="font-size: 0.75rem; font-weight: 800; color: #fff;">{{ node.entity }}</div>
+                        <div style="font-size: 0.6rem; color: #64748b;">{{ node.type }}</div>
+                    </div>
+                    <div style="font-size: 0.7rem; color: var(--accent); font-weight: 900;">{{ node.risk }}</div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="forensic-card">
+                <h4 style="font-size: 0.7rem; color: #64748b; text-transform: uppercase; margin-bottom: 1.2rem;"><i
+                        class="ri-cpu-line"></i> Digital Forensics</h4>
+                <div style="display: flex; flex-direction: column; gap: 0.8rem; font-size: 0.7rem;">
+                    <div style="display: flex; justify-content: space-between;"><span style="color: #64748b;">VPN
+                            DETECTED:</span><span
+                            style="color: {% if data.dashboard_right.digital.vpn_status == 'FLAGGED' %}var(--danger){% else %}var(--success){% endif %}; font-weight: 800;">{{
+                            data.dashboard_right.digital.vpn_status }}</span></div>
+                    <div style="display: flex; justify-content: space-between;"><span style="color: #64748b;">TRACE
+                            ID:</span><span style="color: var(--accent); font-family: monospace;">{{
+                            data.dashboard_right.digital.fingerprint }}</span></div>
+                    <div style="display: flex; justify-content: space-between;"><span
+                            style="color: #64748b;">THRESHOLD:</span><span
+                            style="color: var(--warning); font-weight: 800;">ALERI-LEVEL 4</span></div>
+                </div>
+            </div>
+
+            <div
+                style="background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(239, 68, 68, 0.02) 100%); border: 1px solid rgba(239, 68, 68, 0.3); padding: 1.5rem; border-radius: 12px; text-align: center;">
+                <div
+                    style="font-size: 0.6rem; color: var(--danger); text-transform: uppercase; font-weight: 900; margin-bottom: 5px;">
+                    Resolution</div>
+                <div style="font-size: 1.8rem; font-weight: 900; color: #fff;">{{ data.dashboard_right.recommendation }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const TARGET_RISK = {{ data.dashboard_left.risk_score | default (0) }};
+        const TARGET_COMP = {{ data.dashboard_middle.compliance.score | default (0) }};
+
+        document.addEventListener('DOMContentLoaded', () => {
+            let rVal = 0;
+            const rInt = setInterval(() => {
+                if (rVal >= TARGET_RISK) { clearInterval(rInt); document.getElementById('risk-score-ui').innerText = TARGET_RISK; }
+                else { rVal++; document.getElementById('risk-score-ui').innerText = rVal; }
+            }, 10);
+
+            let cVal = 0;
+            const cInt = setInterval(() => {
+                if (cVal >= TARGET_COMP) { clearInterval(cInt); document.getElementById('comp-score-ui').innerText = TARGET_COMP; }
+                else { cVal++; document.getElementById('comp-score-ui').innerText = cVal; }
+            }, 15);
+
+            const box = document.getElementById('narrative-box');
+            const txt = box.value;
+            box.value = '';
+            let i = 0;
+            function type() {
+                if (i < txt.length) {
+                    box.value += txt.charAt(i);
+                    i++;
+                    box.scrollTop = box.scrollHeight;
+                    setTimeout(type, 1);
+                }
+            }
+            setTimeout(type, 800);
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,51 @@
+case_id,customer_id,customer_name,occupation,annual_income,risk_rating,account_number,transaction_date,transaction_type,transaction_amount,transaction_mode,alert_type,alert_flag
+1,C001,Rahul Sharma,Retail Shop Owner,400000,Medium,ACC1001,2/1/2025,Cash Deposit,950000,Cash,Structuring,1
+2,C002,Anita Verma,Teacher,600000,Low,ACC1002,2/2/2025,Online Transfer,25000,Online,None,0
+3,C003,Imran Khan,Freelancer,350000,Medium,ACC1003,2/3/2025,Cash Deposit,980000,Cash,Structuring,1
+4,C004,Neha Joshi,Doctor,1200000,Low,ACC1004,2/4/2025,NEFT,150000,Online,None,0
+5,C005,Arjun Mehta,Student,200000,High,ACC1005,2/5/2025,International Transfer,750000,Online,Foreign Transfer,1
+6,C006,Pooja Singh,Homemaker,300000,Medium,ACC1006,2/6/2025,Cash Withdrawal,450000,Cash,None,0
+7,C007,Karan Patel,Businessman,2000000,Medium,ACC1007,2/7/2025,Cash Deposit,990000,Cash,Structuring,1
+8,C008,Sneha Reddy,Software Engineer,1500000,Low,ACC1008,2/8/2025,Online Transfer,85000,Online,None,0
+9,C009,Vikram Desai,Trader,900000,Medium,ACC1009,2/9/2025,Cash Deposit,970000,Cash,Structuring,1
+10,C010,Ayesha Shaikh,Nurse,500000,Low,ACC1010,2/10/2025,UPI,15000,Online,None,0
+11,C011,Rohan Das,Delivery Agent,280000,Medium,ACC1011,2/11/2025,Cash Deposit,920000,Cash,Structuring,1
+12,C012,Meera Iyer,Professor,1100000,Low,ACC1012,2/12/2025,RTGS,200000,Online,None,0
+13,C013,Sahil Gupta,Consultant,1800000,Low,ACC1013,2/13/2025,Online Transfer,300000,Online,None,0
+14,C014,Tanya Roy,Makeup Artist,450000,Medium,ACC1014,2/14/2025,Cash Deposit,960000,Cash,Structuring,1
+15,C015,Aditya Rao,Engineer,1400000,Low,ACC1015,2/15/2025,NEFT,180000,Online,None,0
+16,C016,Kriti Malhotra,Boutique Owner,500000,Medium,ACC1016,2/16/2025,Cash Deposit,940000,Cash,Structuring,1
+17,C017,Aman Verma,Driver,250000,High,ACC1017,2/17/2025,International Transfer,800000,Online,Foreign Transfer,1
+18,C018,Riya Kapoor,Lawyer,1700000,Low,ACC1018,2/18/2025,Online Transfer,95000,Online,None,0
+19,C019,Deepak Yadav,Farmer,300000,Medium,ACC1019,2/19/2025,Cash Deposit,910000,Cash,Structuring,1
+20,C020,Shreya Nair,Designer,900000,Low,ACC1020,2/20/2025,UPI,45000,Online,None,0
+21,C021,Manish Tiwari,Small Business Owner,650000,Medium,ACC1021,2/21/2025,Cash Deposit,980000,Cash,Structuring,1
+22,C022,Priya Kulkarni,HR Manager,1300000,Low,ACC1022,2/22/2025,NEFT,250000,Online,None,0
+23,C023,Sameer Ali,Mechanic,320000,Medium,ACC1023,2/23/2025,Cash Deposit,970000,Cash,Structuring,1
+24,C024,Ishita Jain,Chartered Accountant,2000000,Low,ACC1024,2/24/2025,RTGS,500000,Online,None,0
+25,C025,Raj Malhotra,Jeweller,2500000,Medium,ACC1025,2/25/2025,Cash Deposit,995000,Cash,Structuring,1
+26,C026,Kavya Shah,Student,220000,High,ACC1026,2/26/2025,Online Transfer,40000,Online,None,0
+27,C027,Varun Chopra,Real Estate Agent,2100000,Medium,ACC1027,2/27/2025,Cash Deposit,960000,Cash,Structuring,1
+28,C028,Alisha Thomas,Chef,800000,Low,ACC1028,2/28/2025,UPI,35000,Online,None,0
+29,C029,Nikhil Bansal,Trader,950000,Medium,ACC1029,3/1/2025,Cash Deposit,980000,Cash,Structuring,1
+30,C030,Simran Kaur,Pharmacist,700000,Low,ACC1030,3/2/2025,Online Transfer,120000,Online,None,0
+31,C031,Ritesh Singh,Contractor,1500000,Medium,ACC1031,3/3/2025,Cash Deposit,940000,Cash,Structuring,1
+32,C032,Ananya Bose,Architect,1600000,Low,ACC1032,3/4/2025,RTGS,400000,Online,None,0
+33,C033,Farhan Siddiqui,Freelancer,300000,Medium,ACC1033,3/5/2025,Cash Deposit,970000,Cash,Structuring,1
+34,C034,Divya Menon,Professor,1000000,Low,ACC1034,3/6/2025,NEFT,200000,Online,None,0
+35,C035,Kunal Arora,Trader,850000,Medium,ACC1035,3/7/2025,Cash Deposit,980000,Cash,Structuring,1
+36,C036,Mitali Deshmukh,Doctor,2200000,Low,ACC1036,3/8/2025,Online Transfer,500000,Online,None,0
+37,C037,Harsh Vardhan,Shopkeeper,420000,Medium,ACC1037,3/9/2025,Cash Deposit,950000,Cash,Structuring,1
+38,C038,Juhi Agarwal,Student,180000,High,ACC1038,3/10/2025,International Transfer,720000,Online,Foreign Transfer,1
+39,C039,Ashish Pandey,Engineer,1450000,Low,ACC1039,3/11/2025,UPI,60000,Online,None,0
+40,C040,Rupal Shah,Boutique Owner,550000,Medium,ACC1040,3/12/2025,Cash Deposit,960000,Cash,Structuring,1
+41,C041,Saurabh Jain,Jeweller,2600000,Medium,ACC1041,3/13/2025,Cash Deposit,990000,Cash,Structuring,1
+42,C042,Naina Arora,Teacher,500000,Low,ACC1042,3/14/2025,NEFT,150000,Online,None,0
+43,C043,Yash Malhotra,Consultant,1700000,Low,ACC1043,3/15/2025,Online Transfer,250000,Online,None,0
+44,C044,Tarun Mishra,Delivery Agent,300000,Medium,ACC1044,3/16/2025,Cash Deposit,920000,Cash,Structuring,1
+45,C045,Saloni Mehta,Doctor,2000000,Low,ACC1045,3/17/2025,RTGS,450000,Online,None,0
+46,C046,Rajesh Kumar,Farmer,350000,Medium,ACC1046,3/18/2025,Cash Deposit,970000,Cash,Structuring,1
+47,C047,Aditi Sharma,Designer,900000,Low,ACC1047,3/19/2025,UPI,50000,Online,None,0
+48,C048,Vinay Rao,Businessman,2500000,Medium,ACC1048,3/20/2025,Cash Deposit,995000,Cash,Structuring,1
+49,C049,Megha Nair,Software Engineer,1800000,Low,ACC1049,3/21/2025,Online Transfer,300000,Online,None,0
+50,C050,Arnav Kapoor,Student,200000,High,ACC1050,3/22/2025,International Transfer,780000,Online,Foreign Transfer,1

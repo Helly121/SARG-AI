@@ -1,0 +1,58 @@
+[
+    {
+        "timestamp": "2026-02-19 22:31:47",
+        "action": "SAR_GENERATED",
+        "case_id": 2,
+        "customer_name": "Anita Verma",
+        "details": "AI Risk Score: 27"
+    },
+    {
+        "timestamp": "2026-02-19 22:15:23",
+        "action": "SAR_COMMITTED",
+        "case_id": 10,
+        "customer_name": "Ayesha Shaikh",
+        "details": "SAR committed to FIU-IND"
+    },
+    {
+        "timestamp": "2026-02-19 22:15:20",
+        "action": "SAR_GENERATED",
+        "case_id": 10,
+        "customer_name": "Ayesha Shaikh",
+        "details": "AI Risk Score: 21"
+    },
+    {
+        "timestamp": "2026-02-19 22:15:12",
+        "action": "SAR_GENERATED",
+        "case_id": 6,
+        "customer_name": "Pooja Singh",
+        "details": "AI Risk Score: 53"
+    },
+    {
+        "timestamp": "2026-02-19 22:15:08",
+        "action": "SAR_COMMITTED",
+        "case_id": 2,
+        "customer_name": "Anita Verma",
+        "details": "SAR committed to FIU-IND"
+    },
+    {
+        "timestamp": "2026-02-19 22:15:02",
+        "action": "SAR_GENERATED",
+        "case_id": 2,
+        "customer_name": "Anita Verma",
+        "details": "AI Risk Score: 26"
+    },
+    {
+        "timestamp": "2026-02-19 22:01:05",
+        "action": "SAR_COMMITTED",
+        "case_id": 1,
+        "customer_name": "Rahul Sharma",
+        "details": "SAR committed to FIU-IND"
+    },
+    {
+        "timestamp": "2026-02-19 22:01:04",
+        "action": "SAR_GENERATED",
+        "case_id": 1,
+        "customer_name": "Rahul Sharma",
+        "details": "AI Risk Score: 78"
+    }
+]
